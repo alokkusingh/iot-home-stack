@@ -83,6 +83,7 @@ topic read home/alok/command/esp32-general-purpose-1
 ```json
 {
   "deviceId": "esp32-general-purpose-1",
+  "epochTime": 1696156800,
   "temperature": 25.5,
   "unit": "Celsius"
 }
@@ -91,6 +92,7 @@ topic read home/alok/command/esp32-general-purpose-1
 ```json
 {
   "deviceId": "esp32-general-purpose-1",
+  "epochTime": 1696156800,
   "humidity": 60,
   "unit": "%"
 }
@@ -100,8 +102,8 @@ topic read home/alok/command/esp32-general-purpose-1
 ```json
 {
   "deviceId": "esp32-general-purpose-1",
+  "epochTime": 1696156800,
   "status": "online",
-  "lastSeen": "2023-10-01T12:00:00Z",
   "ipAddress": "192.168.1.6"
 }
 ```
@@ -109,6 +111,7 @@ topic read home/alok/command/esp32-general-purpose-1
 ```json
 {
   "deviceId": "esp32-general-purpose-1",
+  "epochTime": 1696156800,
   "status": "offline",
   "lastSeen": "2023-10-01T12:00:00Z"
 }
@@ -149,6 +152,35 @@ openssl req -new -sha256 -key secret/mqtt.client.home-telemetry-svc.key -subj /C
 ```
 ```shell
 openssl x509 -req -in secret/mqtt.client.home-telemetry-svc.csr -CA secret/mqtt-signer-ca.crt -CAkey secret/mqtt-signer-ca.key -CAcreateserial -out secret/mqtt.client.home-telemetry-svc.crt -days 365 -sha256
+```
+```shell
+openssl pkcs12 -export -in secret/mqtt.client.home-telemetry-svc.crt -inkey secret/mqtt.client.home-telemetry-svc.key -out secret/mqtt.client.home-telemetry-svc.p12 -name "home-telemetry-svc"
+```
+```shell
+keytool -importkeystore -destkeystore secret/mqtt.client.home-telemetry-svc.jks -deststoretype JKS -srckeystore secret/mqtt.client.home-telemetry-svc.p12 -srcstoretype PKCS12 -alias "home-telemetry-svc"
+```
+### Client Certificate - home-telemetry-test-service
+```shell
+openssl genrsa -out secret/mqtt.client.home-telemetry-test-svc.key 2048
+```
+```shell
+openssl req -new -sha256 -key secret/mqtt.client.home-telemetry-test-svc.key -subj /C=IN/ST=KA/L=Bengaluru/O=Home/CN=home-telemetry-test-svc -out secret/mqtt.client.home-telemetry-test-svc.csr
+```
+```shell
+openssl x509 -req -in secret/mqtt.client.home-telemetry-test-svc.csr -CA secret/mqtt-signer-ca.crt -CAkey secret/mqtt-signer-ca.key -CAcreateserial -out secret/mqtt.client.home-telemetry-test-svc.crt -days 365 -sha256
+```
+```shell
+openssl pkcs12 -export -in secret/mqtt.client.home-telemetry-test-svc.crt -inkey secret/mqtt.client.home-telemetry-test-svc.key -out secret/mqtt.client.home-telemetry-test-svc.p12 -name "home-telemetry-test-svc"
+```
+### Client Certificate - mqtt-fx
+```shell
+openssl genrsa -out secret/mqtt.client.mqtt-fx.key 2048
+```
+```shell
+openssl req -new -sha256 -key secret/mqtt.client.mqtt-fx.key -subj /C=IN/ST=KA/L=Bengaluru/O=Home/CN=mqtt-fx -out secret/mqtt.client.mqtt-fx.csr
+```
+```shell
+openssl x509 -req -in secret/mqtt.client.mqtt-fx.csr -CA secret/mqtt-signer-ca.crt -CAkey secret/mqtt-signer-ca.key -CAcreateserial -out secret/mqtt.client.mqtt-fx.crt -days 365 -sha256
 ```
 ### Client Certificate - esp32-general-purpose-1
 ```shell
